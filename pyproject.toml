@@ -1,0 +1,21 @@
+[project]
+name = "pandas-analisis-datos"
+version = "0.1.0"
+description = "Código, datos y prácticas del curso pandas para análisis de datos de CertiDevs: limpieza, agrupaciones y tiempo, con los datos de Brújula"
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=6.29",
+    "matplotlib>=3.9",
+    "openpyxl>=3.1",
+    "pandas>=2.2",
+    "pyarrow>=17",
+]
+
+[dependency-groups]
+comprobacion = [
+    "nbconvert>=7.16",
+]
+
+[tool.uv]
+# El repositorio no se instala como paquete: cada carpeta de lección se ejecuta tal cual
+package = false
