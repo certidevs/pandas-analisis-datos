@@ -20,16 +20,42 @@ jobs:
       - name: Descargar los datos de Brújula
         run: uv run python datos/descargar.py
 
-      - name: Ejecutar los scripts
+      - name: Comprobar las listas del README
+        run: uv run python scripts/comprobar_listas.py
+
+      - name: Comprobar las filas de las chuletas
+        run: uv run python scripts/comprobar_chuletas.py
+
+      - name: Ejecutar las pruebas de las piezas
         run: |
-          while IFS= read -r script; do
-            # Las prácticas se rellenan a mano: se comprueba que compilan y se
-            # ejecuta su solución, en soluciones/.
-            case "$script" in */practicas/practica_*.py) uv run python -m py_compile "$script"; continue ;; esac
-            echo "::group::$script"
-            uv run python "$script"
+          while IFS= read -r prueba; do
+            echo "::group::$prueba"
+            uv run python "$prueba"
             echo "::endgroup::"
-          done < <(find . -name '*.py' -not -path './.venv/*' | sort)
+          done < <(find piezas/pruebas -name 'test_*.py' | sort)
+
+      - name: Ejecutar la utilidad de limpieza
+        run: uv run python 04-limpieza/utilidades/limpieza_exportacion.py
+
+      - name: Ejecutar las soluciones de las prácticas
+        run: |
+          while IFS= read -r solucion; do
+            echo "::group::$solucion"
+            uv run python "$solucion"
+            echo "::endgroup::"
+          done < <(find . -path '*/practicas/soluciones/*.py' -not -path './.venv/*' | sort)
+
+      - name: Comprobar que las prácticas sin resolver fallan
+        run: |
+          while IFS= read -r practica; do
+            # Un enunciado sin resolver debe fallar: si pasara, sus
+            # comprobaciones no estarían comprobando nada.
+            if uv run python "$practica" > /dev/null 2>&1; then
+              echo "::error file=$practica::La práctica pasa sin resolver sus funciones"
+              exit 1
+            fi
+            echo "Falla como debe: $practica"
+          done < <(find . -path '*/practicas/practica_*.py' -not -path './.venv/*' | sort)
 
       - name: Ejecutar los cuadernos
         run: |
