@@ -10,16 +10,16 @@ principio de cada fichero: rellena las funciones donde pone
 - [`practica_3.py`](practica_3.py): Un índice con dos niveles
 
 ```bash
-uv run python practicas/practica_1.py
-uv run python practicas/practica_2.py
-uv run python practicas/practica_3.py
+uv run python 09-analisis-avanzado/practicas/practica_1.py
+uv run python 09-analisis-avanzado/practicas/practica_2.py
+uv run python 09-analisis-avanzado/practicas/practica_3.py
 ```
 
 Las comprobaciones del final fallan hasta que resuelvas todo. Las soluciones
 están en `soluciones/`:
 
 ```bash
-uv run python practicas/soluciones/practica_1_resuelta.py
-uv run python practicas/soluciones/practica_2_resuelta.py
-uv run python practicas/soluciones/practica_3_resuelta.py
+uv run python 09-analisis-avanzado/practicas/soluciones/practica_1_resuelta.py
+uv run python 09-analisis-avanzado/practicas/soluciones/practica_2_resuelta.py
+uv run python 09-analisis-avanzado/practicas/soluciones/practica_3_resuelta.py
 ```
